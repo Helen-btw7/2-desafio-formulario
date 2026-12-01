@@ -53,3 +53,58 @@ function validarCPF(valor) {
 
   return true;
 }
+
+function validarData(valor) {
+  const partes = valor.split('/');
+  if (partes.length !== 3) return false;
+
+  const dia = Number(partes[0]);
+  const mes = Number(partes[1]);
+  const ano = Number(partes[2]);
+
+  if (!dia || !mes || !ano || ano < 1900) return false;
+
+  const dataDigitada = new Date(ano, mes - 1, dia);
+  const dataExiste =
+    dataDigitada.getFullYear() === ano &&
+    dataDigitada.getMonth() === mes - 1 &&
+    dataDigitada.getDate() === dia;
+
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  return dataExiste && dataDigitada <= hoje;
+}
+
+form.addEventListener('submit', function (evento) {
+  evento.preventDefault();
+
+  const valorTelefone = document.getElementById('telefone').value;
+  const valorEmail = document.getElementById('email').value;
+  const valorCpf = document.getElementById('cpf').value;
+  const valorNascimento = document.getElementById('nascimento').value;
+
+  if (!validarTelefone(valorTelefone)) {
+    mostrarErro('telefone', 'erro-telefone', 'Insira um número de telefone válido');
+  } else {
+    limparErro('telefone', 'erro-telefone');
+  }
+
+  if (!validarEmail(valorEmail)) {
+    mostrarErro('email', 'erro-email', 'Insira um e-mail válido');
+  } else {
+    limparErro('email', 'erro-email');
+  }
+
+  if (!validarCPF(valorCpf)) {
+    mostrarErro('cpf', 'erro-cpf', 'Insira um CPF válido');
+  } else {
+    limparErro('cpf', 'erro-cpf');
+  }
+
+  if (!validarData(valorNascimento)) {
+    mostrarErro('nascimento', 'erro-nascimento', 'Insira uma data de nascimento válida');
+  } else {
+    limparErro('nascimento', 'erro-nascimento');
+  }
+});
